@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o Hafizul_Studio_Pro_fixed.zip
+      - run: |
+          unzip -o '*.zip'
+          sed -i 's/^fun HomeScreen(/fun ColumnScope.HomeScreen(/; s/^fun ExportScreen(/fun ColumnScope.ExportScreen(/' app/src/main/java/com/hafizul/studiopro/MainActivity.kt
+          echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
